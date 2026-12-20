@@ -1,4 +1,4 @@
-const CACHE = 'doutor-planta-v1';
+const CACHE = 'doutor-planta-v3';
 const ARQUIVOS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));
