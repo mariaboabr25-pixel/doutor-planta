@@ -58,7 +58,7 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
 <header>
   <nav><span class="logo">🌱 Doutor Planta</span><span><a href="#como">Como funciona</a><a href="#app">Testar</a><a href="#planos">Planos</a></span></nav>
   <h1>Sua planta tá doente? O Doutor Planta descobre por uma foto.</h1>
-  <p class="sub">Tire uma foto, descubra qual é a planta grátis. O diagnóstico completo — saúde, causas e tratamento — fica no Premium.</p>
+  <p class="sub">Tire uma foto e descubra grátis qual é a planta, a nota de saúde, os sinais e as causas. O tratamento completo fica no Premium.</p>
   <a class="btn" href="#app">Analisar minha planta 📸</a>
 </header>
 
@@ -67,14 +67,14 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
   <p class="lead">Sem precisar entender de jardinagem. Em menos de um minuto você sabe o que sua planta tem.</p>
   <div class="passos">
     <div class="card"><span class="ico">📸</span><h3>1. Tire a foto</h3><p>Fotografe a folha ou a planta inteira, de perto e com boa luz.</p></div>
-    <div class="card"><span class="ico">🔍</span><h3>2. Descubra grátis</h3><p>Identificamos qual é a planta, com nome comum, científico e confiança.</p></div>
-    <div class="card"><span class="ico">💊</span><h3>3. Trate com o Premium</h3><p>Nota de saúde, causas, passo a passo do tratamento e produtos indicados.</p></div>
+    <div class="card"><span class="ico">🔍</span><h3>2. Descubra grátis</h3><p>Qual é a planta, nota de saúde, sinais, causas prováveis e cuidados básicos.</p></div>
+    <div class="card"><span class="ico">💊</span><h3>3. Trate com o Premium</h3><p>Passo a passo completo do tratamento, produtos indicados e cuidados detalhados.</p></div>
   </div>
 </section>
 
 <section id="app">
   <h2>Teste agora</h2>
-  <p class="demo-aviso" id="aviso-status">🌱 <strong>Identificação grátis</strong> pela foto. O <strong>diagnóstico completo</strong> (saúde, causas, passo a passo e produtos) é do Premium.</p>
+  <p class="demo-aviso" id="aviso-status">🌱 <strong>Grátis:</strong> identificação, nota de saúde, sinais, causas e cuidados básicos. O <strong>tratamento completo</strong> é do Premium.</p>
   <div class="upload">
     <img id="preview" alt="Foto da sua planta">
     <span id="upload-texto">🌿<br><strong>Envie a foto da sua planta</strong><br><small>JPG ou PNG</small></span>
@@ -96,13 +96,13 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
   <div class="planos">
     <div class="plano">
       <h3>Grátis</h3><p class="valor">R$ 0</p>
-      <ul><li>Identificação da planta pela foto</li><li>Nome comum e científico</li><li>Confiança da identificação</li></ul>
+      <ul><li>Identificação da planta pela foto</li><li>Nome comum, científico e família</li><li>Nota de saúde e sinais na foto</li><li>Causas prováveis do problema</li><li>Cuidados básicos de água e luz</li><li>Uma dica rápida pra hoje</li></ul>
       <a class="btn btn-verde" href="#app">Começar grátis</a>
     </div>
     <div class="plano premium">
       <span class="tag">MAIS COMPLETO</span>
       <h3>Premium</h3><p class="valor">R$ 9,99<small style="font-size:1rem;color:var(--muted)">/mês</small></p>
-      <ul><li>Tudo do plano grátis</li><li>Nota de saúde e sinais na foto</li><li>Causas prováveis do problema</li><li>Passo a passo do tratamento</li><li>Produtos indicados e como usar</li><li>Cuidados de água, luz e solo</li></ul>
+      <ul><li>Tudo do plano grátis</li><li>Passo a passo completo do tratamento</li><li>Produtos indicados, dose e precauções</li><li>Cuidados detalhados de água, luz e solo</li></ul>
       <button class="btn" onclick="assinar()">Assinar o Premium</button>
       <p id="aviso-assinatura-2" style="margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center"></p>
     </div>
@@ -138,7 +138,7 @@ function mostrar(html){
   resultado.scrollIntoView({behavior:'smooth'});
 }
 function blocoPremium(){
-  return '<div class="bloqueado"><p>🔒 O <strong>diagnóstico completo</strong> — nota de saúde, causas, passo a passo do tratamento e produtos indicados — é do Premium.</p>'
+  return '<div class="bloqueado"><p>🔒 Quer resolver de vez? O <strong>passo a passo completo do tratamento</strong>, os produtos indicados com dose e os cuidados detalhados são do Premium.</p>'
     +'<p class="preco">R$ 9,99<small style="font-size:1rem;color:#dff2e0">/mês</small></p>'
     +'<button class="btn" onclick="assinar()">Assinar o Premium</button>'
     +'<p id="aviso-assinatura" style="margin-top:14px;font-size:.9rem;color:#dff2e0"></p></div>';
@@ -148,11 +148,20 @@ function mostrarIdentificacao(dados){
   if(!r){mostrar('<h3>Não reconheci a planta 😕</h3><p>Tente outra foto, de perto e com boa luz.</p>');return;}
   const nome=r.nomesComuns&&r.nomesComuns.length?r.nomesComuns[0]:r.nomeCientifico;
   const outras=(dados.resultados||[]).slice(1,4).map(x=>esc(x.nomeCientifico)+' ('+x.confianca+'%)').join(', ');
-  mostrar('<small style="color:var(--muted)">IDENTIFICAÇÃO GRÁTIS • Pl@ntNet</small>'
+  const a=dados.analise;
+  const veredito=a?({saudavel:'Saudável ✅',precisa_de_cuidados:'Precisa de cuidados ⚠️',doente:'Doente 🚨'}[a.veredito]||a.veredito):'';
+  mostrar('<small style="color:var(--muted)">ANÁLISE GRÁTIS • Pl@ntNet + IA</small>'
     +'<h3 style="margin-top:6px">'+esc(nome)+' <small style="color:var(--muted)">('+esc(r.nomeCientifico)+')</small></h3>'
     +'<p>Confiança: <strong>'+r.confianca+'%</strong>'+(r.familia?' • Família '+esc(r.familia):'')+'</p>'
     +(outras?'<p style="color:var(--muted);font-size:.92rem">Outras possibilidades: '+outras+'</p>':'')
+    +(a?'<div class="nota"><span class="num">'+esc(a.notaSaude)+'</span><div class="barra"><div id="barra-nota"></div></div><span>/100<br><strong>'+esc(veredito)+'</strong></span></div>'
+      +'<h3>Sinais vistos na foto</h3>'+lista(a.sinais)
+      +'<h3>Causas prováveis</h3>'+lista(a.causas)
+      +'<h3>Cuidados básicos</h3><ul><li><strong>Água:</strong> '+esc(a.cuidadosBasicos?.agua)+'</li><li><strong>Luz:</strong> '+esc(a.cuidadosBasicos?.luz)+'</li></ul>'
+      +(a.dicaRapida?'<p style="margin-top:14px">💡 <strong>Dica pra hoje:</strong> '+esc(a.dicaRapida)+'</p>':'')
+      :'<p style="color:var(--muted);margin-top:12px">A análise de saúde não veio dessa vez — tente de novo em instantes.</p>')
     +blocoPremium());
+  if(a)requestAnimationFrame(()=>{const b=document.getElementById('barra-nota');if(b)b.style.width=a.notaSaude+'%';});
 }
 function mostrarDiagnostico(d){
   const veredito={saudavel:'Saudável ✅',precisa_de_cuidados:'Precisa de cuidados ⚠️',doente:'Doente 🚨'}[d.veredito]||d.veredito;
