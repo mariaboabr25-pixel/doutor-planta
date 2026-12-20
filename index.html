@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doutor Planta — Sua planta saudável de novo</title>
+<meta name="description" content="Tire uma foto da sua planta e descubra qual é, se está saudável, as causas do problema e como cuidar. Grátis para identificar; Premium por R$ 9,99/mês com tratamento completo.">
+<meta name="theme-color" content="#1b5e34">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--verde:#1b5e34;--verde2:#2e8b4f;--claro:#eef7ee;--amarelo:#f5b921;--texto:#1c2b1e;--muted:#5a6e5d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--texto);background:#fff;line-height:1.55}
+header{background:linear-gradient(160deg,#123f23,#1b5e34 55%,#2e8b4f);color:#fff;padding:18px 20px 64px;text-align:center}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto 48px}
+.logo{font-weight:800;font-size:1.3rem}
+nav a{color:#dff2e0;text-decoration:none;margin-left:18px;font-size:.95rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;max-width:760px;margin:0 auto 16px}
+.sub{max-width:620px;margin:0 auto 28px;color:#dff2e0;font-size:1.1rem}
+.btn{display:inline-block;background:var(--amarelo);color:#3a2b00;font-weight:800;padding:15px 32px;border-radius:999px;text-decoration:none;border:none;cursor:pointer;font-size:1.05rem}
+.btn:hover{filter:brightness(1.06)}
+.btn-verde{background:var(--verde2);color:#fff}
+section{max-width:1000px;margin:0 auto;padding:64px 20px}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);text-align:center;margin-bottom:12px;color:var(--verde)}
+.lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 40px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--claro);border-radius:18px;padding:28px 24px;text-align:center}
+.card .ico{font-size:2.4rem;display:block;margin-bottom:12px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+#app{background:var(--claro);border-radius:28px;max-width:1000px}
+.demo-aviso{background:#fff7dd;border:1px solid #ecd27a;color:#6b5510;border-radius:12px;padding:12px 16px;max-width:640px;margin:0 auto 28px;font-size:.92rem;text-align:center}
+.upload{max-width:640px;margin:0 auto;background:#fff;border:2px dashed #9cc7a6;border-radius:18px;padding:36px 24px;text-align:center;cursor:pointer}
+.upload:hover{border-color:var(--verde2)}
+.upload img{max-width:100%;max-height:340px;border-radius:12px;display:none;margin:0 auto 16px}
+input[type=file]{display:none}
+#resultado{display:none;max-width:640px;margin:28px auto 0;background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(27,94,52,.12)}
+.nota{display:flex;align-items:center;gap:18px;margin:14px 0}
+.nota .num{font-size:2.6rem;font-weight:800;color:var(--amarelo)}
+.barra{flex:1;height:12px;background:#e6efe6;border-radius:999px;overflow:hidden}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,var(--amarelo),var(--verde2));transition:width 1s}
+#resultado h3{color:var(--verde);margin:20px 0 6px}
+#resultado li{margin-left:20px;color:#33473a}
+.bloqueado{margin-top:24px;background:linear-gradient(160deg,#123f23,#1b5e34);color:#fff;border-radius:16px;padding:26px;text-align:center}
+.bloqueado .preco{font-size:2rem;font-weight:800;color:var(--amarelo)}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:760px;margin:0 auto}
+.plano{border:2px solid #dceade;border-radius:20px;padding:32px 28px}
+.plano.premium{border-color:var(--verde2);box-shadow:0 10px 34px rgba(27,94,52,.15);position:relative}
+.plano .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amarelo);font-weight:800;font-size:.8rem;padding:4px 14px;border-radius:999px}
+.plano .valor{font-size:2.2rem;font-weight:800;color:var(--verde);margin:10px 0}
+.plano li{margin:8px 0 8px 20px}
+.plano .btn{width:100%;text-align:center;margin-top:20px}
+footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <nav><span class="logo">🌱 Doutor Planta</span><span><a href="#como">Como funciona</a><a href="#app">Testar</a><a href="#planos">Planos</a></span></nav>
+  <h1>Sua planta tá doente? O Doutor Planta descobre por uma foto.</h1>
+  <p class="sub">Tire uma foto, descubra qual é a planta, se ela está saudável e o que está causando o problema — grátis. O tratamento completo fica no Premium.</p>
+  <a class="btn" href="#app">Analisar minha planta 📸</a>
+</header>
+
+<section id="como">
+  <h2>Como funciona</h2>
+  <p class="lead">Sem precisar entender de jardinagem. Em menos de um minuto você sabe o que sua planta tem.</p>
+  <div class="passos">
+    <div class="card"><span class="ico">📸</span><h3>1. Tire a foto</h3><p>Fotografe a folha ou a planta inteira, de perto e com boa luz.</p></div>
+    <div class="card"><span class="ico">🔍</span><h3>2. Descubra grátis</h3><p>Identificamos a planta, damos a nota de saúde e mostramos as causas prováveis.</p></div>
+    <div class="card"><span class="ico">💊</span><h3>3. Trate com o Premium</h3><p>Passo a passo do tratamento, produtos indicados e cuidados de água, luz e solo.</p></div>
+  </div>
+</section>
+
+<section id="app">
+  <h2>Teste agora</h2>
+  <p class="demo-aviso">🚧 <strong>Versão de demonstração:</strong> a análise por inteligência artificial ainda está sendo ligada. Por enquanto, ao enviar uma foto você vê um <strong>exemplo</strong> de como o resultado vai aparecer — não é um diagnóstico real da sua planta ainda.</p>
+  <label class="upload" for="foto">
+    <img id="preview" alt="Foto da sua planta">
+    <span id="upload-texto">🌿<br><strong>Toque para tirar ou escolher a foto da planta</strong><br><small>JPG ou PNG</small></span>
+  </label>
+  <input type="file" id="foto" accept="image/*" capture="environment">
+  <div style="text-align:center;margin-top:20px"><button class="btn btn-verde" id="analisar" disabled style="opacity:.5">Analisar planta</button></div>
+
+  <div id="resultado">
+    <small style="color:var(--muted)">EXEMPLO DE RESULTADO (demonstração)</small>
+    <h3 style="margin-top:6px">Costela-de-adão <small style="color:var(--muted)">(Monstera deliciosa)</small></h3>
+    <div class="nota"><span class="num">78</span><div class="barra"><div id="barra-nota"></div></div><span>/100<br><strong>Precisa de cuidados</strong></span></div>
+    <h3>Sinais vistos na foto</h3>
+    <ul><li>Bordas das folhas amareladas</li><li>Uma folha nova ainda enrolada</li><li>Sem manchas de fungo aparentes</li></ul>
+    <h3>Causas prováveis (grátis)</h3>
+    <ul><li>Rega em excesso — solo encharcado por muitos dias</li><li>Pouca luz indireta no ambiente</li><li>Falta de adubação nos últimos meses</li></ul>
+    <div class="bloqueado">
+      <p>🔒 O <strong>passo a passo do tratamento</strong>, os <strong>produtos indicados</strong> e os cuidados de água, luz e solo são do Premium.</p>
+      <p class="preco">R$ 9,99<small style="font-size:1rem;color:#dff2e0">/mês</small></p>
+      <button class="btn" onclick="assinar()">Assinar o Premium</button>
+      <p id="aviso-assinatura" style="margin-top:14px;font-size:.9rem;color:#dff2e0"></p>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <h2>Planos</h2>
+  <p class="lead">Comece grátis. Assine só se quiser o tratamento completo.</p>
+  <div class="planos">
+    <div class="plano">
+      <h3>Grátis</h3><p class="valor">R$ 0</p>
+      <ul><li>Identificação da planta pela foto</li><li>Nota de saúde</li><li>Sinais vistos na foto</li><li>Causas prováveis do problema</li></ul>
+      <a class="btn btn-verde" href="#app">Começar grátis</a>
+    </div>
+    <div class="plano premium">
+      <span class="tag">MAIS COMPLETO</span>
+      <h3>Premium</h3><p class="valor">R$ 9,99<small style="font-size:1rem;color:var(--muted)">/mês</small></p>
+      <ul><li>Tudo do plano grátis</li><li>Passo a passo do tratamento</li><li>Produtos indicados e como usar</li><li>Cuidados de água, luz e solo</li><li>Histórico das suas plantas</li></ul>
+      <button class="btn" onclick="assinar()">Assinar o Premium</button>
+      <p id="aviso-assinatura-2" style="margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🌱 <strong>Doutor Planta</strong> — cuide das suas plantas com ajuda de verdade.</p>
+  <p style="margin-top:8px">Versão de demonstração. A análise real por IA e o pagamento do Premium estão a caminho.</p>
+</footer>
+
+<script>
+// Estrutura pronta para ligar a API de análise depois:
+// troque analisarFoto() por uma chamada fetch() para o servidor do Doutor Planta.
+const foto=document.getElementById('foto'),preview=document.getElementById('preview'),
+botao=document.getElementById('analisar'),resultado=document.getElementById('resultado');
+foto.addEventListener('change',()=>{
+  const f=foto.files[0]; if(!f)return;
+  preview.src=URL.createObjectURL(f); preview.style.display='block';
+  document.getElementById('upload-texto').innerHTML='<strong>Foto pronta!</strong> Toque em Analisar 👇';
+  botao.disabled=false; botao.style.opacity='1';
+});
+botao.addEventListener('click',()=>{
+  botao.textContent='Analisando… 🌱'; botao.disabled=true;
+  setTimeout(()=>{ // demonstração: resultado de exemplo
+    resultado.style.display='block';
+    requestAnimationFrame(()=>document.getElementById('barra-nota').style.width='78%');
+    resultado.scrollIntoView({behavior:'smooth'});
+    botao.textContent='Analisar outra foto'; botao.disabled=false;
+  },1200);
+});
+function assinar(){
+  const msg='🚧 A assinatura ainda não está ativa nesta demonstração — o pagamento (Pix/cartão) está sendo ligado. Em breve!';
+  document.getElementById('aviso-assinatura').textContent=msg;
+  document.getElementById('aviso-assinatura-2').textContent=msg;
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
