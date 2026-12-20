@@ -75,11 +75,16 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
 <section id="app">
   <h2>Teste agora</h2>
   <p class="demo-aviso">🚧 <strong>Versão de demonstração:</strong> a análise por inteligência artificial ainda está sendo ligada. Por enquanto, ao enviar uma foto você vê um <strong>exemplo</strong> de como o resultado vai aparecer — não é um diagnóstico real da sua planta ainda.</p>
-  <label class="upload" for="foto">
+  <div class="upload">
     <img id="preview" alt="Foto da sua planta">
-    <span id="upload-texto">🌿<br><strong>Toque para tirar ou escolher a foto da planta</strong><br><small>JPG ou PNG</small></span>
-  </label>
-  <input type="file" id="foto" accept="image/*" capture="environment">
+    <span id="upload-texto">🌿<br><strong>Envie a foto da sua planta</strong><br><small>JPG ou PNG</small></span>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+    <label class="btn btn-verde" for="fotoCamera" style="cursor:pointer">📸 Tirar foto</label>
+    <label class="btn btn-verde" for="foto" style="cursor:pointer">🖼️ Enviar da galeria</label>
+  </div>
+  <input type="file" id="foto" accept="image/*">
+  <input type="file" id="fotoCamera" accept="image/*" capture="environment">
   <div style="text-align:center;margin-top:20px"><button class="btn btn-verde" id="analisar" disabled style="opacity:.5">Analisar planta</button></div>
 
   <div id="resultado">
@@ -128,12 +133,14 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
 // troque analisarFoto() por uma chamada fetch() para o servidor do Doutor Planta.
 const foto=document.getElementById('foto'),preview=document.getElementById('preview'),
 botao=document.getElementById('analisar'),resultado=document.getElementById('resultado');
-foto.addEventListener('change',()=>{
-  const f=foto.files[0]; if(!f)return;
+function aoEscolherFoto(input){
+  const f=input.files[0]; if(!f)return;
   preview.src=URL.createObjectURL(f); preview.style.display='block';
   document.getElementById('upload-texto').innerHTML='<strong>Foto pronta!</strong> Toque em Analisar 👇';
   botao.disabled=false; botao.style.opacity='1';
-});
+}
+foto.addEventListener('change',()=>aoEscolherFoto(foto));
+document.getElementById('fotoCamera').addEventListener('change',e=>aoEscolherFoto(e.target));
 botao.addEventListener('click',()=>{
   botao.textContent='Analisando… 🌱'; botao.disabled=true;
   setTimeout(()=>{ // demonstração: resultado de exemplo
