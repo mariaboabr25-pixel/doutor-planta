@@ -67,14 +67,14 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
   <p class="lead">Sem precisar entender de jardinagem. Em menos de um minuto você sabe o que sua planta tem.</p>
   <div class="passos">
     <div class="card"><span class="ico">📸</span><h3>1. Tire a foto</h3><p>Fotografe a folha ou a planta inteira, de perto e com boa luz.</p></div>
-    <div class="card"><span class="ico">🔍</span><h3>2. Descubra grátis</h3><p>Qual é a planta, nota de saúde, sinais, causas prováveis e cuidados básicos.</p></div>
+    <div class="card"><span class="ico">🔍</span><h3>2. Descubra grátis</h3><p>Qual é a planta, nota de saúde, sinais e causas prováveis.</p></div>
     <div class="card"><span class="ico">💊</span><h3>3. Trate com o Premium</h3><p>Passo a passo completo do tratamento, produtos indicados e cuidados detalhados.</p></div>
   </div>
 </section>
 
 <section id="app">
   <h2>Teste agora</h2>
-  <p class="demo-aviso" id="aviso-status">🌱 <strong>Grátis:</strong> identificação, nota de saúde, sinais, causas e cuidados básicos. O <strong>tratamento completo</strong> é do Premium.</p>
+  <p class="demo-aviso" id="aviso-status">🌱 <strong>Grátis:</strong> identificação, nota de saúde, sinais e causas. O <strong>tratamento completo</strong> é do Premium.</p>
   <div class="upload">
     <img id="preview" alt="Foto da sua planta">
     <span id="upload-texto">🌿<br><strong>Envie a foto da sua planta</strong><br><small>JPG ou PNG</small></span>
@@ -96,7 +96,7 @@ footer{background:#123f23;color:#cfe8d2;text-align:center;padding:40px 20px;font
   <div class="planos">
     <div class="plano">
       <h3>Grátis</h3><p class="valor">R$ 0</p>
-      <ul><li>Identificação da planta pela foto</li><li>Nome comum, científico e família</li><li>Nota de saúde e sinais na foto</li><li>Causas prováveis do problema</li><li>Cuidados básicos de água e luz</li><li>Uma dica rápida pra hoje</li></ul>
+      <ul><li>Identificação da planta pela foto</li><li>Nome comum, científico e família</li><li>Nota de saúde e sinais na foto</li><li>Causas prováveis do problema</li><li>Uma dica rápida pra hoje</li></ul>
       <a class="btn btn-verde" href="#app">Começar grátis</a>
     </div>
     <div class="plano premium">
@@ -157,7 +157,6 @@ function mostrarIdentificacao(dados){
     +(a?'<div class="nota"><span class="num">'+esc(a.notaSaude)+'</span><div class="barra"><div id="barra-nota"></div></div><span>/100<br><strong>'+esc(veredito)+'</strong></span></div>'
       +'<h3>Sinais vistos na foto</h3>'+lista(a.sinais)
       +'<h3>Causas prováveis</h3>'+lista(a.causas)
-      +'<h3>Cuidados básicos</h3><ul><li><strong>Água:</strong> '+esc(a.cuidadosBasicos?.agua)+'</li><li><strong>Luz:</strong> '+esc(a.cuidadosBasicos?.luz)+'</li></ul>'
       +(a.dicaRapida?'<p style="margin-top:14px">💡 <strong>Dica pra hoje:</strong> '+esc(a.dicaRapida)+'</p>':'')
       :'<p style="color:var(--muted);margin-top:12px">A análise de saúde não veio dessa vez — tente de novo em instantes.</p>')
     +blocoPremium());
